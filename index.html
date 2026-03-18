@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Used Cars</title>
+    <script src="js/usedCars.js"></script>
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="site-title"> Used Cars</h1>
+            <p class="header-tagline"> </p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="layout-container">
+
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title">Filters</h2>
+                    <button id="reset-btn" class="reset-btn">Reset All</button>
+                </div>
+
+                <form id="filter-form" class="filter-form">
+                    <div class="filter-group">
+                        <h3 class="filter-label">Year</h3>
+                        <div class="range-inputs">
+                            <input type="number" id="min-year" placeholder="Min" class="filter-input">
+                            <span class="range-separator">-</span>
+                            <input type="number" id="max-year" placeholder="Max" class="filter-input">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Price ($)</h3>
+                        <div class="range-inputs">
+                            <input type="number" id="min-price" placeholder="Min" class="filter-input">
+                            <span class="range-separator">-</span>
+                            <input type="number" id="max-price" placeholder="Max" class="filter-input">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Max Mileage</h3>
+                        <input type="number" id="max-mileage" placeholder="e.g. 50000" class="filter-input filter-input--full">
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Make</h3>
+                        <div id="make-filters" class="checkbox-group"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-label">Color</h3>
+                        <div id="color-filters" class="checkbox-group"></div>
+                    </div>
+
+                    <button type="button" id="apply-filters-btn" class="apply-btn">
+                        Apply Filters
+                    </button>
+                </form>
+            </aside>
+
+            <section class="content-section">
+                <div class="content-header">
+                    <h2 class="section-title">Available Vehicles</h2>
+                    <span id="results-count" class="results-count"></span>
+                </div>
+
+                <div id="car-grid" class="car-grid"></div>
+                <div id="no-results" class="no-results">
+                    <h3 class="no-results-title">No vehicles match your criteria</h3>
+                    <p class="no-results-text">Please adjust your filters and try again.</p>
+                    <button onclick="document.getElementById('reset-btn').click()" class="no-results-btn">Clear all filters</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
